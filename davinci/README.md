@@ -40,3 +40,26 @@ Everything is at the top of the file.
   into its `StyledText` input. If Resolve won't let it, the card is still placed
   and you type the text in yourself.
 - Nothing here deletes or moves existing clips or markers.
+
+# NHT Capital_06 rebuild scaffold
+
+`nht_capital_06.py` is the starting point for rebuilding the *NHT Capital_06*
+timeline from the voice-over transcript (`../nht/AB_NHT_RM_V02.txt`). It builds
+a **new** timeline called `NHT Capital_06 REBUILD` and never touches the one you
+have open.
+
+It:
+
+1. puts the VO clip (found in the media pool by name, `AB_NHT_RM_V02`) at the head of the new timeline,
+2. adds a marker for every VO line (green, with the transcript in the note), music cue (purple), and pause between lines (sky blue).
+
+Import the VO into the media pool first. Run it the same way as `footage_ideas.py`
+(Workspace > Console > Py3, paste, Enter). Settings are at the top of the file;
+`PLAN_ONLY = True` prints the beat map without needing Resolve.
+
+Notes:
+
+- The transcript's timecodes start at `01:00:00:00`, so the VO is assumed to sit at the very start of the timeline. Marker positions are measured from the VO's first frame.
+- Frame rate comes from the project's timeline setting; the transcript only tells us it is at least 22 fps.
+- The picture edit itself (which footage went where) is not in the transcript. This only lays the structure down so the b-roll can be rebuilt against it.
+- The auto-transcript probably misspells the speaker's name and writes "breath" for "breadth"; the markers carry it verbatim.
