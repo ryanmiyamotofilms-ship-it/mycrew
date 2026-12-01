@@ -63,3 +63,28 @@ Notes:
 - Frame rate comes from the project's timeline setting; the transcript only tells us it is at least 22 fps.
 - The picture edit itself (which cutaways went where) is not in the transcript. This only lays the structure down so the cutaways and b-roll can be rebuilt against it.
 - The auto-transcript probably misspells the speaker's name and writes "breath" for "breadth"; the markers carry it verbatim.
+
+# Rebuilding Capital_06 from the older video's transcript
+
+This is the route that actually rebuilds the *edit*. It finds where every line of
+the older video (`../nht/AB_NHT_RM_V02.txt`) was said in the raw clips in your
+`Interview` folder, and cuts the new timeline from those takes.
+
+Heavy video work stays on your Mac; only small text files move around.
+
+```bash
+brew install ffmpeg
+pip3 install faster-whisper
+python3 nht/transcribe.py "/path/to/Interview" -o nht/transcripts
+python3 nht/match.py nht/AB_NHT_RM_V02.txt nht/transcripts -o nht/edit_plan.json
+```
+
+1. `transcribe.py` writes a word-level transcript (`.json`, plus a readable `.txt`) for every clip. It can take a while; it skips clips it has already done.
+2. `match.py` prints a cut list: which clip, which in/out, and a match score per line. Lines it is unsure of are flagged. If two clips are the same take (two camera angles), `--prefer <text in the clip name>` breaks the tie.
+3. In Resolve, import the Interview folder (a bin named `Interview` is searched first), then run `build_from_plan.py` the same way as the other scripts. It builds `NHT Capital_06 REBUILD` and leaves the open timeline alone. Cuts are marked green (confident), yellow (check it), or red (nothing placed). Music cues from the older video are purple markers.
+
+`python3 nht/test_match.py` checks the matcher against synthetic interviews.
+
+Limits: the cut points come from Whisper's word timestamps, which can be a few
+tenths of a second off, so trim by eye. The old video's b-roll, music and graphics
+are not in a transcript, so only the interview picture is rebuilt.
