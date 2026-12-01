@@ -44,6 +44,22 @@ timecodes and the text. Paste it into the Py3 console like the script above.
   In/out are caption-level, so expect to trim a few frames by eye.
 - If nothing clears `MIN_SCORE` it prints the closest text it found instead.
 
+## Reconnect footage — `relink_footage.py`
+
+Relinks offline media pool clips to files on one drive (default `/Volumes/26_SwimCA`).
+Timeline clips reconnect on their own because they point at the pool clips.
+
+- Mount the drive first, then paste into the Py3 console. Set `DRY_RUN = True` to
+  preview without changing anything.
+- Matches by file name, case-insensitive. If a name exists in several places
+  (camera files like `C0001.MP4`), it picks the copy whose parent folders best match
+  the clip's old path. On a tie it **skips** the clip and lists it rather than guess.
+- Only touches clips whose file is missing, unless `RELINK_ALL = True`.
+- Clips with no file on the drive are listed at the end so you know what lives
+  elsewhere. Image sequences aren't matched; relink those by hand.
+- No-code alternative: select the offline clips in the Media Pool, right-click >
+  Relink Selected Clips, and pick the drive's top folder.
+
 ## Notes
 
 - Markers are placed relative to the timeline start frame, which is what
