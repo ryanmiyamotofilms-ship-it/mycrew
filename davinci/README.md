@@ -88,3 +88,14 @@ python3 nht/match.py nht/AB_NHT_RM_V02.txt nht/transcripts -o nht/edit_plan.json
 Limits: the cut points come from Whisper's word timestamps, which can be a few
 tenths of a second off, so trim by eye. The old video's b-roll, music and graphics
 are not in a transcript, so only the interview picture is rebuilt.
+
+# Gentle zoom-in on every photo
+
+`photo_zoom_in.py` gives every photo on the **current** timeline a slow push-in (default 8%,
+about the frame centre, never a zoom-out). Videos and titles are left alone.
+
+Resolve's scripting API can't set Inspector keyframes, so it adds a Fusion Transform node with a keyframed
+Size to each photo. That route is **untested against real Resolve**, so the script runs in steps: it
+lists the photos, applies the zoom to **one** photo (`MODE = "first"`), reads the keyframes back, and only
+does the rest when you set `MODE = "all"`. Duplicate the timeline before running `all`. Photos that already
+have a Fusion comp are skipped. `ZOOM_AMOUNT` sets how much.
