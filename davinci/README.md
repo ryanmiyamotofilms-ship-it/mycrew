@@ -30,6 +30,20 @@ Everything is at the top of the file.
 | `MARKER_COLOR` | Any Resolve marker colour name, e.g. `Yellow`, `Sky`, `Fuchsia`. |
 | `CYCLE_IDEAS` | Reuse the list from the top when there are more clips than ideas. |
 
+## Pull a quote — `pull_quote.py`
+
+Finds a spoken line on the open timeline and pulls it up: parks the playhead on it,
+drops a range marker over it holding the full sentence, and prints IN / OUT
+timecodes and the text. Paste it into the Py3 console like the script above.
+
+- Set `QUOTE` at the top. The start of the line is enough; matching is fuzzy and
+  can span several subtitle entries.
+- It reads the timeline's subtitle track(s), so transcribe first (Timeline > Create
+  Subtitles from Audio, Studio only) or set `TRANSCRIBE_IF_MISSING = True`.
+- `EXTEND_TO_SENTENCE_END` runs the range on to the end of the sentence.
+  In/out are caption-level, so expect to trim a few frames by eye.
+- If nothing clears `MIN_SCORE` it prints the closest text it found instead.
+
 ## Notes
 
 - Markers are placed relative to the timeline start frame, which is what
